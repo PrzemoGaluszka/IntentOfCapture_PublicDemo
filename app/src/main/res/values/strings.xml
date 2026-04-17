@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Intent of Capture</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_instructions">Instructions</string>
+
+    <!-- Footer -->
+    <string name="footer_text">POC app — not for commercial use\nDeveloped by B2B Architecture (B&amp;S) / SRPOL</string>
+
+    <!-- Home -->
+    <string name="last_scan_label">LAST SCAN</string>
+    <string name="scan_history_label">SCAN HISTORY</string>
+    <string name="no_scan_yet">No scan received yet</string>
+    <string name="test_mode_banner">⚠️ Knox Test Mode Active - startActivity blocked</string>
+
+    <!-- Settings -->
+    <string name="display_options_header">DISPLAY OPTIONS</string>
+    <string name="cb_string_data">String Data (always visible)</string>
+    <string name="cb_symbology">Symbology Type</string>
+    <string name="cb_scanner">Scanner Type</string>
+    <string name="cb_source">Scan Source</string>
+    <string name="cb_raw">Raw Data (hex)</string>
+    <string name="cb_timestamp">Timestamp (always visible)</string>
+    <string name="foreground_service_header">FOREGROUND SERVICE</string>
+    <string name="service_toggle_label">Keep scan service running</string>
+    <string name="service_knox_background_hint">To get scans while this app is not on screen, open Knox Capture → your profile → Intent output → Intent delivery and choose Send via startForeground (Samsung label). Do not use Send via startActivity for that workflow—Knox would bring this app to the foreground.\n\nWith Send via startForeground, Knox delivers each scan to this foreground service; data is stored in the database and shows on Home when you return here.\n\nTurn the switch on to keep the service running with an ongoing notification (recommended). Knox may also start the service when a scan arrives if the switch was off.</string>
+    <string name="data_management_header">DATA MANAGEMENT</string>
+    <string name="btn_clear_history">Clear All History</string>
+    <string name="service_running">Status: Running</string>
+    <string name="service_not_running">Status: Not running</string>
+    <string name="clear_history_title">Clear History</string>
+    <string name="clear_history_message">Are you sure you want to delete all scan history?</string>
+    <string name="clear">Clear</string>
+    <string name="cancel">Cancel</string>
+    <string name="history_cleared">History cleared</string>
+
+    <!-- Instructions -->
+    <string name="instructions_header">KNOX CAPTURE CONFIGURATION</string>
+    <string name="instructions_body">Configure Knox Capture on the device (same flow for a default or custom profile). Menu labels can vary slightly by Knox Capture version; match the Intent output section described in the official Knox Capture documentation.</string>
+    <string name="instructions_steps_part1">1. Open Knox Capture and open the profile you want to use.\n\n2. Find the Intent output section on the profile screen.\n\n3. Tap Select app packages (or equivalent). Enable the package for this application:\nlts.b2barchitecture.intentofcapture\nUse the Package card below to copy the value.\n\n4. Return to the profile screen (back arrow).</string>
+    <string name="instructions_steps_part2">5. Under Intent output, set Intent action to the value on the Intent Action card (tap Copy).\n\n6. Set Intent category to the value on the Intent Category card — must be DEFAULT for this app.\n\n7. Open Intent delivery or Intent delivery method and choose how Knox sends each scan:\n\n• Send via startActivity — Starts this app\'s main activity. You usually see the app come to the foreground.\n\n• Send via startForeground — Starts this app\'s foreground service (Android 8+). Use this when you want scans saved without bringing the main screen on top. You may turn on the service switch in Settings first so the ongoing notification is visible; Knox can also start the service when a scan is delivered.\n\n• Broadcast Intent — Sends an explicit broadcast to this app\'s receiver.\n\n8. Save or apply the profile. Test with your scan trigger (for example the XCover key).</string>
+    <string name="instructions_verification_header">VERIFYING WHICH DELIVERY PATH RAN</string>
+    <string name="instructions_verification_body">This app registers three separate Android components. The path that runs is determined by Knox Capture\'s Intent delivery setting (and by the system), not by this screen.\n\n• Enable only one delivery method in Knox per test, so one scan produces one expected path.\n\n• On a host with adb: run adb logcat -s KnoxCaptureApp before scanning. After a successful delivery you should see exactly one of: Intent received via Activity, Intent received via Service, or Intent received via Broadcast.\n\n• On Home → scan history, the row shows via Activity, via Service, or via Broadcast. That label is set by whichever component received the intent — it is your ground truth.\n\n• For background behaviour with the foreground service: choose Send via startForeground in Knox, turn on Keep scan service running in Settings, move this app out of the foreground, scan, then check logcat and history.</string>
+    <string name="intent_action_label">Intent Action:</string>
+    <string name="intent_action_value">lts.b2barchitecture.intentofcapture.SCAN_ACTION</string>
+    <string name="intent_category_label">Intent Category:</string>
+    <string name="intent_category_value">android.intent.category.DEFAULT</string>
+    <string name="package_name_label">Package Name:</string>
+    <string name="package_name_value">lts.b2barchitecture.intentofcapture</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_open_docs">Open Knox Capture Documentation</string>
+    <string name="copied_to_clipboard">Copied to clipboard!</string>
+
+    <!-- RecyclerView item -->
+    <string name="label_symbology">Symbology:</string>
+    <string name="label_scanner">Scanner:</string>
+    <string name="label_source">Source:</string>
+    <string name="label_delivery">Delivery:</string>
+    <string name="label_raw">Raw Data:</string>
+    <string name="btn_delete">Delete</string>
+    <string name="notification_permission_denied">Notification permission required for service</string>
+
+    <!-- Drawer header -->
+    <string name="drawer_header_title">Knox Capture POC</string>
+    <string name="drawer_header_subtitle">Samsung Knox Intent Demo</string>
+</resources>
